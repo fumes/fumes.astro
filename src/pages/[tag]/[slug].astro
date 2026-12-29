@@ -4,12 +4,13 @@ import ArticleMeta from "@components/ArticleMeta.astro";
 import FineArtPrints from "@components/FineArtPrints.astro";
 import License from "@components/License.astro";
 import Photo from "@components/Photo.astro";
+import Search from "@components/Search.astro";
 import TagCloud from "@components/TagCloud.astro";
 import ThumbNav from "@components/ThumbNav.astro";
 import Video from "@components/Video.astro";
 import Base from "@layouts/Base.astro";
 import type { Article } from "@utils/articles";
-import { get_articles } from "@utils/articles";
+import { get_articles, subjects } from "@utils/articles";
 import { photo_stem } from "@utils/images";
 import { person_path } from "@utils/people";
 import { slug, title_case } from "@utils/text";
@@ -29,13 +30,28 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { title, description, thumb, image, photographer, text_author, offwhite, fineartprints } =
-	article.data;
+const {
+	title,
+	description,
+	thumb,
+	image,
+	photographer,
+	images_author,
+	text_author,
+	curator,
+	offwhite,
+	fineartprints,
+} = article.data;
 
 Astro.locals.article = article;
 const { Content } = await render(article);
 
 const authors = [...new Set([photographer, text_author])]
+	.filter((name) => name !== undefined)
+	.map(title_case);
+
+const has_text = article.reading_time !== "0 min";
+const credited = [...new Set([photographer, images_author, text_author, curator])]
 	.filter((name) => name !== undefined)
 	.map(title_case);
 
@@ -51,6 +67,7 @@ const card_image =
 	image={card_image}
 	offwhite={offwhite}
 	copyright={false}
+	search={false}
 	structured_data={{
 		name: title,
 		image: card_image,
@@ -61,7 +78,22 @@ const card_image =
 	<div class="content">
 		<div class="wrapper">
 			<header class="article_head"><ArticleMeta article={article} /></header>
-			<article class="prose"><Content components={{ Photo, Video }} /></article>
+			{/*
+				For the search. Only pages with data-pagefind-body are in the index, and it looks in the meta
+				too: hence no ".jpg" there, or that word would find every article.
+			*/}
+			<article
+				class="prose"
+				data-pagefind-body
+				data-pagefind-meta="title[data-title], people[data-people], tags[data-tags], image[data-thumb], image_alt[data-title]"
+				data-title={title}
+				data-people={credited.join(", ")}
+				data-tags={subjects(article).join(", ")}
+				data-thumb={thumb.replace(/\.jpg$/, "")}
+			><Content components={{ Photo, Video }} /></article>
+			{/* Pagefind skips an article without a word: its description stands in. */}
+			{!has_text && <p hidden data-pagefind-body>{description}</p>}
+			<Search place="article" />
 			<section class="license" aria-label="License"><License article={article} /></section>
 		</div>
 

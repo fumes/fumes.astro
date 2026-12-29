@@ -1,4 +1,5 @@
 ---
+import CurrentYear from "@components/CurrentYear.astro";
 import Icon from "@components/Icon.astro";
 import { site } from "@data/site";
 import type { Article } from "@utils/articles";
@@ -10,19 +11,14 @@ interface Props {
 
 const { photographer, images_author, text_author, license, date } = Astro.props.article.data;
 
-const years = `${date.getUTCFullYear()} - ${site.copyright_year}`;
+const first_year = date.getUTCFullYear();
 const owner = photographer ?? images_author;
 const works = photographer ? "images" : "illustrations";
 /** A review, without images of its own. */
 const is_review = !owner && !license;
 
-const notice = is_review
-	? `This Fumes article is released under ${site.license} license.`
-	: `All ${works} copyright © ${years}\u00a0${title_case(owner ?? "")}.`;
-const text_notice =
-	license && photographer && text_author
-		? `Text copyright © ${years}\u00a0${title_case(text_author)}.`
-		: undefined;
+const notices = owner ? [{ what: `All ${works}`, who: owner }] : [];
+if (license && photographer && text_author) notices.push({ what: "Text", who: text_author });
 const rights = license ? `Released under ${license} license.` : "All rights reserved.";
 const closing = is_review
 	? "Reviewed intellectual property might have a different copyright policy."
@@ -36,14 +32,18 @@ const closing = is_review
 				<Icon name="copyright" />
 			</div>
 			<p class="license_text">
-				{notice}
-				{text_notice && (
+				{is_review && (
 					<>
+						This Fumes article is released under {site.license} license.
 						<br />
-						{text_notice}
 					</>
 				)}
-				<br />
+				{notices.map(({ what, who }) => (
+					<>
+						{what} copyright © {first_year} - <CurrentYear />&nbsp;{title_case(who)}.
+						<br />
+					</>
+				))}
 				<a
 					class="pill"
 					href="https://creativecommons.org/licenses/"

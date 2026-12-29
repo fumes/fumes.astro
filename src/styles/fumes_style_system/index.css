@@ -19,6 +19,7 @@
 
 @import "./components/logo.css" layer(components);
 @import "./components/icon.css" layer(components);
+@import "./components/search.css" layer(components);
 @import "./components/nav_block.css" layer(components);
 @import "./components/picture.css" layer(components);
 @import "./components/card.css" layer(components);

@@ -67,6 +67,15 @@ In an article:
 
 `name` is added to the `image` prefix of the front matter. Use `src` for any other photo. The build stops if a photo is missing.
 
+### Search
+
+Index pages have a search row under the header, articles have it at their end, before the copyright. It searches the articles with [Pagefind](https://pagefind.app/), through [astro-pagefind](https://github.com/shishkin/astro-pagefind).
+
+- `pnpm build` makes the index, in `dist/pagefind`. Nothing to do when adding an article.
+- `pnpm dev` searches the index of the last build. Run `pnpm build` once to have one.
+- Only the article text, title, people and tags are searched: see the `data-pagefind-` attributes in `src/pages/[tag]/[slug].astro`.
+- The interface is ours: `src/components/Search.astro` and `src/scripts/search.ts`.
+
 ### Style system
 
 Layers, from weak to strong: `reset, tokens, base, layout, components, themes, utilities`.

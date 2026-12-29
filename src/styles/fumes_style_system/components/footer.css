@@ -3,6 +3,12 @@
 	inset-block-end: 0;
 	padding-block: var(--space_lg);
 	color: var(--black);
+
+	/* Selected text is red elsewhere, which cannot be seen on the red of the footer. */
+	& ::selection {
+		color: var(--white);
+		background-color: var(--black);
+	}
 }
 
 .footer_text {
@@ -17,11 +23,6 @@
 			text-decoration: underline;
 		}
 	}
-}
-
-.version_tag {
-	font-size: var(--text_xs);
-	opacity: 0.6;
 }
 
 .footer_links {

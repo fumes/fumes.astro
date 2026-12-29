@@ -1,0 +1,41 @@
+---
+/** Searches the articles with Pagefind. The index is made at the end of `pnpm build`. */
+interface Props {
+	/** A row from edge to edge, or as wide as the article it is in. */
+	place: "row" | "article";
+}
+
+const { place } = Astro.props;
+const inner = place === "row" && "wrapper";
+---
+
+<search class:list={["search", `search_in_${place}`]}>
+	<form id="search_form">
+		{/* The label is the whole row: a click anywhere on it starts the search. */}
+		<label class="search_row">
+			<span class="visually_hidden">Search the articles</span>
+			<span class:list={["search_line", inner]}>
+				<input
+					class="search_field"
+					id="search_field"
+					type="search"
+					placeholder="Search"
+					autocomplete="off"
+					enterkeyhint="search"
+					maxlength="100"
+				/>
+			</span>
+		</label>
+	</form>
+	<div class:list={["search_found", inner]}>
+		<p class="search_status" id="search_status" role="status"></p>
+		<ol class="search_results" id="search_results" hidden></ol>
+		<button class="search_more" id="search_more" type="button" hidden>More results</button>
+	</div>
+</search>
+
+<script>
+	import { start_search } from "@scripts/search";
+
+	start_search();
+</script>

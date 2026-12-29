@@ -7,8 +7,6 @@ export const site = {
 	url: "https://fumes.junglestar.org",
 	card_image: "/assets/i/t/fumesyousuck_thumb.jpg",
 	license: "CC0",
-	/** End of every copyright range. */
-	copyright_year: "2022",
 	analytics: "G-V2T9875WQL",
 	email: "fumesmag@gmail.com",
 	twitter: "fumesvoice",

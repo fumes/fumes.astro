@@ -31,6 +31,7 @@
 	--color_text_meta: var(--color_text);
 	--color_text_faint: var(--grey_60);
 	--color_strong: var(--white);
+	--color_search_hint: var(--color_text_faint);
 	--color_icon: var(--grey_40);
 	--color_rule: var(--grey_50);
 	--color_divider: var(--grey_30);
@@ -95,6 +96,7 @@
 	--size_icon_small: calc(4rem / 1.5);
 	--size_thumb: 145px;
 	--size_license: 600px;
+	--size_tap: 48px;
 
 	/* Shape */
 	--border_hairline: 1px;

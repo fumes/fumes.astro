@@ -4,6 +4,7 @@
 	--color_text: var(--black);
 	--color_text_meta: var(--grey_20);
 	--color_strong: var(--black);
+	--color_search_hint: var(--grey_30);
 
 	--color_link_external: var(--black);
 	--color_link_external_hover: var(--grey_40);
@@ -14,6 +15,10 @@
 	--color_pill_hover: var(--color_brand);
 
 	padding-block-end: 0;
+}
+
+.theme_offwhite .search {
+	color-scheme: light;
 }
 
 .theme_offwhite .license {

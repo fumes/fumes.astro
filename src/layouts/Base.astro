@@ -6,6 +6,7 @@ import type { Props as HeadProps } from "@components/Head.astro";
 import Head from "@components/Head.astro";
 import IconSprite from "@components/IconSprite.astro";
 import LogoBlock from "@components/LogoBlock.astro";
+import Search from "@components/Search.astro";
 import type { Props as StructuredDataProps } from "@components/StructuredData.astro";
 import StructuredData from "@components/StructuredData.astro";
 
@@ -14,9 +15,17 @@ interface Props extends HeadProps {
 	/** Copyright line in the footer. */
 	copyright?: boolean;
 	structured_data?: StructuredDataProps;
+	/** Search row above the page. Articles have the search at their end instead. */
+	search?: boolean;
 }
 
-const { offwhite = false, copyright = true, structured_data = {}, ...head } = Astro.props;
+const {
+	offwhite = false,
+	copyright = true,
+	structured_data = {},
+	search = true,
+	...head
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -30,6 +39,8 @@ const { offwhite = false, copyright = true, structured_data = {}, ...head } = As
 				<LogoBlock place="header" />
 			</header>
 
+			{search && <Search place="row" />}
+
 			<main id="main" class:list={["main", { theme_offwhite: offwhite }]}>
 				<slot />
 			</main>
@@ -41,6 +52,7 @@ const { offwhite = false, copyright = true, structured_data = {}, ...head } = As
 		<script>
 			import "@scripts/external_links";
 			import "@scripts/copy_credit";
+			import "@scripts/current_year";
 		</script>
 		{import.meta.env.PROD && <Analytics />}
 	</body>

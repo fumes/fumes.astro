@@ -1,0 +1,169 @@
+/*
+ * On index pages: a row of its own between the header and the page, from edge to edge.
+ * In articles: at the end, before the copyright. There it takes the colors of the article,
+ * hence the _strong and _external tokens, which are dark on light paper.
+ */
+.search {
+	display: block;
+	color-scheme: dark;
+	font-size: var(--text_md);
+	line-height: var(--leading_base);
+	background-color: var(--color_surface);
+
+	/* Without scripts there is nothing to search with. */
+	@media (scripting: none) {
+		display: none;
+	}
+}
+
+.search_row {
+	display: block;
+	border-block-end: var(--border_hairline) solid var(--color_divider);
+	cursor: text;
+
+	&:focus-within {
+		outline: 2px solid var(--color_strong);
+		outline-offset: -2px;
+	}
+}
+
+.search_in_article {
+	margin-block-start: var(--space_2xl);
+
+	.search_row {
+		padding-inline: var(--space_md);
+		border-block-start: var(--border_hairline) solid var(--color_divider);
+	}
+}
+
+.search_line {
+	display: block;
+}
+
+.search_field {
+	appearance: none;
+	display: block;
+	width: 100%;
+	min-height: var(--size_tap);
+	padding: 0;
+	font: inherit;
+	color: var(--color_strong);
+	background-color: transparent;
+	border: 0;
+	/* The row shows the focus. */
+	outline: none;
+
+	&::placeholder {
+		color: var(--color_search_hint);
+		opacity: 1;
+	}
+}
+
+:where(.search_more, .search_link):focus-visible {
+	outline: 2px solid var(--color_strong);
+	outline-offset: 2px;
+}
+
+.search_found:has(.search_status:not(:empty)) {
+	padding-block-end: var(--space_lg);
+}
+
+/* Always on the page, so that screen readers notice when the text changes. */
+.search_status {
+	margin-block: var(--space_md) 0;
+	color: var(--color_text);
+	overflow-wrap: anywhere;
+
+	&:empty {
+		margin: 0;
+	}
+}
+
+.search_results {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: var(--space_sm) var(--space_md);
+	/* Pulled out by the padding of the links, to line up with the text above. */
+	margin: var(--space_md) calc(-1 * var(--space_sm)) 0;
+	padding: 0;
+	list-style: none;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.search_link {
+	display: flex;
+	gap: var(--space_md);
+	align-items: flex-start;
+	padding: var(--space_sm);
+	color: var(--color_link_external);
+	border: var(--border_hairline) solid transparent;
+	border-radius: var(--radius_sm);
+
+	&:visited {
+		color: var(--color_link_external_visited);
+	}
+
+	&:hover {
+		color: var(--color_strong);
+		border-color: var(--color_strong);
+	}
+
+	.thumb {
+		flex: 0 0 30%;
+		max-width: var(--size_thumb);
+		margin: 0;
+
+		img {
+			display: block;
+			aspect-ratio: 180 / 81;
+			object-fit: cover;
+		}
+	}
+}
+
+.search_text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.search_title {
+	display: block;
+	line-height: var(--leading_tight);
+	text-transform: uppercase;
+}
+
+.search_excerpt {
+	display: block;
+	margin-block-start: var(--space_xs);
+	font-size: var(--text_sm);
+	color: var(--color_text);
+
+	mark {
+		font-weight: var(--weight_medium);
+		color: var(--color_strong);
+		background-color: transparent;
+		text-decoration: underline;
+		text-decoration-color: var(--color_brand);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+	}
+}
+
+.search_more {
+	min-height: var(--size_tap);
+	margin-block-start: var(--space_md);
+	padding-inline: var(--space_md);
+	font: inherit;
+	color: var(--color_pill);
+	background-color: transparent;
+	border: var(--border_hairline) solid var(--color_pill);
+	border-radius: var(--radius_md);
+	cursor: pointer;
+
+	&:hover {
+		opacity: var(--opacity_pill_hover);
+	}
+}
