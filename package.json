@@ -1,7 +1,7 @@
 {
   "name": "fumes.astro",
   "type": "module",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "private": true,
   "description": "Fumes, online photography magazine, on Astro",
   "packageManager": "pnpm@11.24.0",

@@ -2,6 +2,7 @@
 import Icon from "@components/Icon.astro";
 import LogoBlock from "@components/LogoBlock.astro";
 import { site } from "@data/site";
+import { version } from "@package";
 import { get_articles } from "@utils/articles";
 
 interface Props {
@@ -49,13 +50,17 @@ const links = [
 				Established by two photographers in 2010, Fumes is an Online Art Magazine covering mostly South
 				East Asia and Asia Pacific. There are currently {length} Fumes articles.
 			</p>
-			{
-				copyright && (
-					<p>
-						Copyright © 2010 - {site.copyright_year} <a href="https://junglestar.org">Junglestar</a>
-					</p>
-				)
-			}
+			<p>
+				{
+					copyright && (
+						<>
+							Copyright © 2010 - {site.copyright_year}{" "}
+							<a href="https://junglestar.org">Junglestar</a>{" "}
+						</>
+					)
+				}
+				<span class="version_tag">v{version}</span>
+			</p>
 		</div>
 
 		<div class="footer_links">

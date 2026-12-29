@@ -2,7 +2,8 @@
 import Icon from "@components/Icon.astro";
 import type { Article } from "@utils/articles";
 import { subjects } from "@utils/articles";
-import { readable_date, slug, title_case } from "@utils/text";
+import { person_path, type Role } from "@utils/people";
+import { readable_date, title_case } from "@utils/text";
 
 interface Props {
 	article: Article;
@@ -11,11 +12,19 @@ interface Props {
 const { article } = Astro.props;
 const { title, photographer, images_author, text_author, curator, date, category } = article.data;
 
-const people = [
-	{ role: "Photography", icon: "photographer", folder: "photographer", name: photographer },
-	{ role: "Images author", icon: "photographer", folder: "author", name: images_author },
-	{ role: "Text author", icon: "speech", folder: "author", name: text_author },
+const credits: { label: string; icon: string; role: Role; name?: string }[] = [
+	{ label: "Photography", icon: "photographer", role: "photographer", name: photographer },
+	{ label: "Images author", icon: "photographer", role: "images_author", name: images_author },
+	{ label: "Text author", icon: "speech", role: "text_author", name: text_author },
 ];
+const people = await Promise.all(
+	credits.map(async ({ label, icon, role, name }) => ({
+		label,
+		icon,
+		name,
+		path: name && (await person_path(name, role)),
+	})),
+);
 ---
 
 <div class="meta_list">
@@ -26,14 +35,14 @@ const people = [
 
 	{
 		people.map(
-			({ role, icon, folder, name }) =>
+			({ label, icon, name, path }) =>
 				name && (
 					<div class="meta_row">
 						<div class="icon_box">
 							<Icon name={icon} />
 						</div>
 						<p>
-							<a class="pill" title={`${role}: ${name}`} href={`/${folder}/${slug(name)}/`}>
+							<a class="pill" title={`${label}: ${name}`} href={path}>
 								{title_case(name)}
 							</a>
 						</p>

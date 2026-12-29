@@ -19,6 +19,11 @@
 	}
 }
 
+.version_tag {
+	font-size: var(--text_xs);
+	opacity: 0.6;
+}
+
 .footer_links {
 	display: flex;
 	flex-direction: row;
