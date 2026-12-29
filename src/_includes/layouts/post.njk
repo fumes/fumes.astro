@@ -1,0 +1,28 @@
+---
+layout: base
+---
+<div class="content {% if category %}{{ category }}{% else %}index{% endif %} {% if offwhite %}offwhite_content{% endif %} post_njk_layout">
+
+  <div class="wrapper">
+
+    <div class="post ">
+
+      <header class="post__header">{%- include "partials/meta.njk" -%}</header>
+
+      <article class="post__content">{{ content | safe }}</article>
+
+      <section class="post__license" title="license">{%- include "partials/license.njk" -%}</section>
+
+    </div>
+
+  </div>
+
+  {% if fineartprints %}
+  {% include "partials/fineartprints_block.njk" %}
+  {% endif %}
+
+</div>
+
+{% include "partials/nav--posts-thumbs-all.njk" %}
+
+{% include "partials/nav--tag-cloud.njk" %}
