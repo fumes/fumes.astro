@@ -1,0 +1,54 @@
+.cards {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.card {
+	max-width: 100%;
+	margin-block-end: 1.45rem;
+	will-change: transform;
+
+	@media screen and (width >= 961px) {
+		flex-basis: 47%;
+		margin-inline-end: 1.666%;
+	}
+
+	@media screen and (width >= 1261px) {
+		flex-basis: 32%;
+		margin-inline-end: 1.333%;
+	}
+
+	.thumb img {
+		@media screen and (width >= 600px) {
+			transform: scale(var(--zoom_thumb));
+			transition: transform var(--motion_zoom);
+		}
+	}
+
+	&:active .thumb img {
+		transform: scale(1);
+	}
+}
+
+.card_link {
+	position: relative;
+	display: block;
+	font-size: var(--text_7xl);
+}
+
+.card_title {
+	width: 100%;
+	background-color: var(--color_bg);
+}
+
+.card_excerpt {
+	padding-block: calc(2rem / 3) var(--space_lg);
+	font-size: var(--text_md);
+}
+
+.reading_time {
+	font-size: var(--text_md);
+	line-height: var(--leading_none);
+	color: var(--color_text_faint);
+}

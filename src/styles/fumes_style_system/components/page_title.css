@@ -1,0 +1,25 @@
+.page_head {
+	width: 100%;
+	margin-block-end: var(--space_xl);
+	text-align: center;
+}
+
+.page_icon {
+	position: relative;
+	inset-inline-start: -0.5rem;
+
+	.icon {
+		width: var(--size_icon);
+		height: var(--size_icon);
+		margin-inline: auto;
+	}
+}
+
+.page_title {
+	display: inline-block;
+	font-size: var(--text_7xl);
+
+	@media screen and (width >= 600px) {
+		font-size: var(--text_8xl);
+	}
+}

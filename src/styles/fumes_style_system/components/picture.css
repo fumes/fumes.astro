@@ -1,0 +1,22 @@
+.figure {
+	img {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+	}
+}
+
+.thumb {
+	position: relative;
+	z-index: 1;
+	margin-block-end: var(--space_md);
+	overflow: hidden;
+	user-select: none;
+
+	img {
+		width: 100%;
+		margin-block: 0;
+		pointer-events: none;
+		user-select: none;
+	}
+}

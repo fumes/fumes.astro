@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "@components/Icon.astro";
+
+interface Props {
+	person: CollectionEntry<"people">["data"];
+}
+
+const { person } = Astro.props;
+
+const links = [
+	{ icon: "twitter", text: person.twitter, base: "https://twitter.com/", label: "Twitter" },
+	{ icon: "instagram", text: person.instagram, base: "https://instagram.com/", label: "Instagram" },
+	{ icon: "facebook", text: person.fbPage, base: "https://facebook.com/", label: "Facebook page" },
+	{
+		icon: "facebook",
+		text: person.fbProfile,
+		base: "https://facebook.com/",
+		label: "Facebook profile",
+	},
+	{
+		icon: "tumblr",
+		text: person.tumblr,
+		base: "https://",
+		end: ".tumblr.com/",
+		label: "Tumblr",
+	},
+	{
+		icon: "soundcloud",
+		text: person.soundcloud,
+		base: "https://soundcloud.com/",
+		label: "Soundcloud",
+	},
+	{ icon: "github", text: person.github, base: "https://github.com/", label: "Github" },
+	{ icon: "link", text: person.web, base: "", label: "website" },
+	{ icon: "email", text: person.email, base: "mailto:", label: "email" },
+];
+---
+
+<div class="person_links">
+	{
+		links.map(
+			({ icon, text, base, label, end = "" }) =>
+				text && (
+					<div>
+						<a href={base + text + end} title={`${person.name}'s ${label}`}>
+							<div class="icon_box">
+								<Icon name={icon} />
+							</div>{" "}
+							<span class="person_handle">{text}</span>
+						</a>
+					</div>
+				),
+		)
+	}
+</div>

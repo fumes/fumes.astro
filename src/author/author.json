@@ -1,4 +1,0 @@
-{
-  "layout": "layouts/text_author.njk",
-  "permalink": "author/{{ page.fileSlug }}/"
-}

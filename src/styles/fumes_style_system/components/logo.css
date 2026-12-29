@@ -1,0 +1,130 @@
+.logo_block {
+	--logo_divider: var(--color_divider);
+	--logo_subtitle: var(--red);
+
+	--letter_f: oklch(from var(--white) l c h / 0.15);
+	--letter_u: oklch(from var(--white) l c h / 0.2);
+	--letter_m: oklch(from var(--white) l c h / 0.3);
+	--letter_e: oklch(from var(--white) l c h / 0.1);
+	--letter_s: oklch(from var(--white) l c h / 0.2);
+
+	--letter_f_hover: oklch(from var(--white) l c h / 0.3);
+	--letter_u_hover: oklch(from var(--ember) l c h / 0.7);
+	--letter_m_hover: oklch(from var(--white) l c h / 0.4);
+	--letter_e_hover: oklch(from var(--ember) l c h / 0.9);
+	--letter_s_hover: oklch(from var(--white) l c h / 0.3);
+
+	min-height: 56px;
+	padding-block-start: var(--space_md);
+	overflow: hidden;
+	border-block-end: var(--border_hairline) solid var(--logo_divider);
+}
+
+.footer .logo_block {
+	--logo_divider: oklch(from var(--white) l c h / 0.5);
+	--logo_subtitle: var(--white);
+
+	--letter_f: oklch(from var(--black) l c h / 0.3);
+	--letter_u: oklch(from var(--black) l c h / 0.1);
+	--letter_m: oklch(from var(--black) l c h / 0.25);
+	--letter_e: oklch(from var(--black) l c h / 0.2);
+	--letter_s: oklch(from var(--black) l c h / 0.2);
+
+	--letter_f_hover: oklch(from var(--black) l c h / 0.2);
+	--letter_u_hover: oklch(from var(--black) l c h / 0.5);
+	--letter_m_hover: oklch(from var(--black) l c h / 0.15);
+	--letter_e_hover: oklch(from var(--black) l c h / 0.4);
+	--letter_s_hover: oklch(from var(--black) l c h / 0.1);
+}
+
+.logo_link {
+	position: relative;
+	display: block;
+	min-height: 270px;
+	margin-block-start: var(--space_lg);
+	padding-block-start: var(--space_lg);
+	font-size: var(--text_9xl);
+	font-weight: var(--weight_thin);
+	line-height: var(--leading_tight);
+	letter-spacing: var(--tracking_tight);
+	text-transform: uppercase;
+}
+
+.logo_subtitle {
+	width: 100%;
+	font-size: var(--text_2xl);
+	line-height: var(--leading_base);
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--logo_subtitle);
+}
+
+.logo_letters {
+	position: absolute;
+	inset-block-start: 4vh;
+	width: 100%;
+	padding: 3rem;
+	font-family: var(--font_logo);
+	font-size: 33vh;
+	font-weight: var(--weight_bold);
+	line-height: 10vw;
+	text-align: center;
+
+	@media screen and (width >= 600px) {
+		inset-block-start: 0;
+		font-size: 43vh;
+	}
+
+	@media screen and (width >= 1261px) {
+		font-size: 33vh;
+	}
+}
+
+.logo_letter {
+	display: inline-block;
+	margin-inline: -4.4vw;
+	color: var(--letter);
+
+	&:hover {
+		color: var(--letter_hover);
+		transition-delay: 0.1s;
+	}
+}
+
+.logo_letter_f {
+	--letter: var(--letter_f);
+	--letter_hover: var(--letter_f_hover);
+}
+
+.logo_letter_u {
+	--letter: var(--letter_u);
+	--letter_hover: var(--letter_u_hover);
+
+	transform: rotateX(180deg);
+	transform-origin: 50% 47%;
+
+	&:hover {
+		transform: rotateX(0deg);
+	}
+}
+
+.logo_letter_m {
+	--letter: var(--letter_m);
+	--letter_hover: var(--letter_m_hover);
+}
+
+.logo_letter_e {
+	--letter: var(--letter_e);
+	--letter_hover: var(--letter_e_hover);
+
+	transform: rotateY(180deg);
+
+	&:hover {
+		transform: rotateX(0deg);
+	}
+}
+
+.logo_letter_s {
+	--letter: var(--letter_s);
+	--letter_hover: var(--letter_s_hover);
+}

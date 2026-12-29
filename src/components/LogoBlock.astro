@@ -1,0 +1,21 @@
+---
+import { site } from "@data/site";
+
+interface Props {
+	place: "header" | "footer";
+}
+
+const { place } = Astro.props;
+const letters = ["f", "u", "m", "e", "s"];
+---
+
+<div class="logo_block">
+	<div class="wrapper">
+		<a class="logo_link" href="/" aria-label={site.title}>
+			<div class="logo_letters" aria-hidden="true">
+				{letters.map((letter) => <><div class={`logo_letter logo_letter_${letter}`}>{letter}</div>{" "}</>)}
+			</div>
+		</a>
+		<p class="logo_subtitle">{place === "header" ? site.subtitle : site.photography_subtitle}</p>
+	</div>
+</div>

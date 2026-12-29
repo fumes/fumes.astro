@@ -1,0 +1,30 @@
+---
+import Icon from "@components/Icon.astro";
+import { get_tags } from "@utils/articles";
+
+const tags = await get_tags();
+---
+
+<nav class="nav_block tag_cloud" aria-label="Tags">
+	<div class="wrapper">
+		<div class="tag_cloud_list">
+			<div class="nav_icon" title="tags"><Icon name="tags" /></div>
+			{
+				tags.map(([tag, { length }]) => (
+					<>
+						<a
+							class:list={[
+								"tag_cloud_link",
+								{ tag_cloud_link_rare: length < 5, tag_cloud_link_uncommon: length < 8 },
+							]}
+							href={`/${tag}/`}
+							style={`--tag_count: ${length}`}
+						>
+							{tag}
+						</a>{" "}
+					</>
+				))
+			}
+		</div>
+	</div>
+</nav>

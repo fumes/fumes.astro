@@ -1,0 +1,79 @@
+.footer {
+	position: sticky;
+	inset-block-end: 0;
+	padding-block: var(--space_lg);
+	color: var(--black);
+}
+
+.footer_text {
+	width: 100%;
+	padding-block-start: var(--space_lg);
+	text-align: center;
+
+	a {
+		color: var(--black);
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+.footer_links {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	max-width: 80%;
+	margin-inline: auto;
+
+	.icon {
+		width: var(--size_icon_small);
+		height: var(--size_icon_small);
+		fill: var(--black);
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin-block: var(--space_md);
+		padding-inline: 1vw;
+		font-size: var(--text_xs);
+		color: var(--black);
+
+		&:hover {
+			opacity: 0.65;
+		}
+	}
+
+	@media screen and (width >= 600px) {
+		.icon {
+			width: var(--size_icon);
+			height: var(--size_icon);
+		}
+	}
+
+	@media screen and (width >= 961px) {
+		max-width: 50%;
+	}
+}
+
+/* Nudges the QR code, both box and drawing, in line with the other icons. */
+.footer_links .footer_qr {
+	&,
+	.icon {
+		margin-block-start: calc(1rem / 12);
+		margin-inline-end: calc(1rem / 6);
+
+		@media screen and (width >= 600px) {
+			margin-block-start: 0.25rem;
+			margin-inline-end: 0.5rem;
+		}
+
+		@media screen and (width >= 961px) {
+			margin-block-start: calc(1rem / 6);
+		}
+	}
+}

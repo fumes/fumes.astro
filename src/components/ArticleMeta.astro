@@ -1,0 +1,80 @@
+---
+import Icon from "@components/Icon.astro";
+import type { Article } from "@utils/articles";
+import { subjects } from "@utils/articles";
+import { readable_date, slug, title_case } from "@utils/text";
+
+interface Props {
+	article: Article;
+}
+
+const { article } = Astro.props;
+const { title, photographer, images_author, text_author, curator, date, category } = article.data;
+
+const people = [
+	{ role: "Photography", icon: "photographer", folder: "photographer", name: photographer },
+	{ role: "Images author", icon: "photographer", folder: "author", name: images_author },
+	{ role: "Text author", icon: "speech", folder: "author", name: text_author },
+];
+---
+
+<div class="meta_list">
+	<div class="meta_row">
+		<div class="icon_box"><Icon name="post" /></div>
+		<h1 class="article_title">{title}</h1>
+	</div>
+
+	{
+		people.map(
+			({ role, icon, folder, name }) =>
+				name && (
+					<div class="meta_row">
+						<div class="icon_box">
+							<Icon name={icon} />
+						</div>
+						<p>
+							<a class="pill" title={`${role}: ${name}`} href={`/${folder}/${slug(name)}/`}>
+								{title_case(name)}
+							</a>
+						</p>
+					</div>
+				),
+		)
+	}
+
+	<div class="meta_row">
+		<div class="icon_box"><Icon name="date" /></div>
+		<p><time datetime={date.toISOString().slice(0, 10)}>{readable_date(date)}</time></p>
+	</div>
+
+	<div class="meta_row">
+		<div class="icon_box"><Icon name="categories" /></div>
+		<p><a class="pill" title={`Filed under: ${category}`} href={`/${category}/`}>{category}</a></p>
+	</div>
+
+	{
+		curator && (
+			<div class="meta_row">
+				<div class="icon_box">
+					<Icon name="curator" />
+				</div>
+				<p>
+					<span class="visually_hidden">Curated by: </span>
+					{title_case(curator)}
+				</p>
+			</div>
+		)
+	}
+
+	<div class="meta_row">
+		<div class="icon_box"><Icon name="clock" /></div>
+		<p>Read in {article.reading_time}</p>
+	</div>
+
+	<div class="meta_row meta_row_top">
+		<div class="icon_box"><Icon name="tags" /></div>
+		<p>
+			{subjects(article).map((tag) => <><a class="pill" href={`/${tag}/`}>{tag}</a>{" "}</>)}
+		</p>
+	</div>
+</div>

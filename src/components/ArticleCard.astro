@@ -1,0 +1,21 @@
+---
+import Thumb from "@components/Thumb.astro";
+import type { Article } from "@utils/articles";
+import { truncate } from "@utils/text";
+
+interface Props {
+	article: Article;
+}
+
+const { article } = Astro.props;
+const { title, thumb, description } = article.data;
+---
+
+<div class="card">
+	<a class="card_link" href={article.url}>
+		<h2 class="card_title">{title}</h2>
+		<Thumb file={thumb} alt={title} />
+		<div class="reading_time"><em>Read in {article.reading_time}</em></div>
+		<div class="card_excerpt">{truncate(description, 188)}{" "}<small>&gt;&gt;&gt;</small></div>
+	</a>
+</div>

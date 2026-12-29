@@ -1,0 +1,25 @@
+/* Light paper look, for articles with `offwhite: true`. */
+.theme_offwhite .content {
+	--color_surface: var(--paper);
+	--color_text: var(--black);
+	--color_text_meta: var(--grey_20);
+	--color_strong: var(--black);
+
+	--color_link_external: var(--black);
+	--color_link_external_hover: var(--grey_40);
+	--color_link_external_visited: var(--grey_30);
+	--color_link_external_visited_hover: var(--black);
+
+	--color_pill: var(--black);
+	--color_pill_hover: var(--color_brand);
+
+	padding-block-end: 0;
+}
+
+.theme_offwhite .license {
+	--color_pill_hover: var(--grey_30);
+
+	a::before {
+		display: none;
+	}
+}

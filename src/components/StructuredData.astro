@@ -1,0 +1,41 @@
+---
+import { site } from "@data/site";
+
+export interface Props {
+	name?: string;
+	image?: string;
+	creator?: string;
+	creator_path?: string;
+}
+
+const { name, image, creator, creator_path } = Astro.props;
+
+const work = {
+	"@context": "https://schema.org",
+	"@type": "CreativeWork",
+	name: name ?? "Fumes: the camera as a microphone.",
+	image: new URL(image ?? site.card_image, site.url).href,
+	creator: creator
+		? {
+				"@type": "Person",
+				name: creator,
+				sameAs: creator_path && new URL(creator_path, site.url).href,
+			}
+		: { "@type": "Organization", name: site.title, sameAs: site.url },
+};
+
+const organization = {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	name: site.title,
+	parentOrganization: "Junglestar",
+	url: site.url,
+	sameAs: [`https://www.facebook.com/${site.facebook}`, `https://twitter.com/${site.twitter}`],
+};
+
+/** "<" could close the script tag from inside a title. */
+const json = (data: object): string => JSON.stringify(data).replaceAll("<", "\\u003c");
+---
+
+<script is:inline type="application/ld+json" set:html={json(work)} />
+<script is:inline type="application/ld+json" set:html={json(organization)} />

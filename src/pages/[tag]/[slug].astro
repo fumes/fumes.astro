@@ -1,0 +1,72 @@
+---
+import { render } from "astro:content";
+import ArticleMeta from "@components/ArticleMeta.astro";
+import FineArtPrints from "@components/FineArtPrints.astro";
+import License from "@components/License.astro";
+import Photo from "@components/Photo.astro";
+import TagCloud from "@components/TagCloud.astro";
+import ThumbNav from "@components/ThumbNav.astro";
+import Video from "@components/Video.astro";
+import Base from "@layouts/Base.astro";
+import type { Article } from "@utils/articles";
+import { get_articles } from "@utils/articles";
+import { photo_stem } from "@utils/images";
+import { slug, title_case } from "@utils/text";
+import type { GetStaticPaths } from "astro";
+
+/** The first folder is the category of the article, which is one of its tags. */
+export const getStaticPaths = (async () => {
+	const articles = await get_articles();
+	return articles.map((article) => ({
+		params: { tag: article.data.category, slug: slug(article.data.title) },
+		props: { article },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	article: Article;
+}
+
+const { article } = Astro.props;
+const { title, description, thumb, image, photographer, text_author, offwhite, fineartprints } =
+	article.data;
+
+Astro.locals.article = article;
+const { Content } = await render(article);
+
+const authors = [...new Set([photographer, text_author])]
+	.filter((name) => name !== undefined)
+	.map(title_case);
+
+const first_photo = /<Photo(?: name="([^"]*)")? /.exec(article.body ?? "");
+const card_image =
+	image && first_photo ? `${photo_stem(image, first_photo[1])}-1024.jpg` : `/assets/i/t/${thumb}`;
+---
+
+<Base
+	title={`${title} - Fumes`}
+	card_title={photographer ? `${title} by ${authors.join(" and ")}` : `${title} - review`}
+	description={description}
+	image={card_image}
+	offwhite={offwhite}
+	copyright={false}
+	structured_data={{
+		name: title,
+		image: card_image,
+		creator: photographer && title_case(photographer),
+		creator_path: photographer && `/photographer/${slug(photographer)}/`,
+	}}
+>
+	<div class="content">
+		<div class="wrapper">
+			<header class="article_head"><ArticleMeta article={article} /></header>
+			<article class="prose"><Content components={{ Photo, Video }} /></article>
+			<section class="license" aria-label="License"><License article={article} /></section>
+		</div>
+
+		{fineartprints && <FineArtPrints files={fineartprints} title={title} />}
+	</div>
+
+	<ThumbNav articles={await get_articles()} place="all" />
+	<TagCloud />
+</Base>

@@ -1,0 +1,47 @@
+---
+import "@styles/fumes_style_system/index.css";
+import Analytics from "@components/Analytics.astro";
+import Footer from "@components/Footer.astro";
+import type { Props as HeadProps } from "@components/Head.astro";
+import Head from "@components/Head.astro";
+import IconSprite from "@components/IconSprite.astro";
+import LogoBlock from "@components/LogoBlock.astro";
+import type { Props as StructuredDataProps } from "@components/StructuredData.astro";
+import StructuredData from "@components/StructuredData.astro";
+
+interface Props extends HeadProps {
+	offwhite?: boolean;
+	/** Copyright line in the footer. */
+	copyright?: boolean;
+	structured_data?: StructuredDataProps;
+}
+
+const { offwhite = false, copyright = true, structured_data = {}, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<Head {...head} />
+	<body>
+		<IconSprite />
+
+		<div class="body_wrapper">
+			<header>
+				<LogoBlock place="header" />
+			</header>
+
+			<main id="main" class:list={["main", { theme_offwhite: offwhite }]}>
+				<slot />
+			</main>
+		</div>
+
+		<Footer copyright={copyright} />
+
+		<StructuredData {...structured_data} />
+		<script>
+			import "@scripts/external_links";
+			import "@scripts/copy_credit";
+		</script>
+		{import.meta.env.PROD && <Analytics />}
+	</body>
+</html>

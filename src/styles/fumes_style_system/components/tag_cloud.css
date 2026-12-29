@@ -1,0 +1,68 @@
+.tag_cloud {
+	font-size: 80%;
+	line-height: var(--leading_tight);
+	text-align: center;
+
+	@media screen and (width >= 600px) {
+		font-size: 85%;
+	}
+
+	@media screen and (width >= 961px) {
+		font-size: 90%;
+	}
+
+	@media screen and (width >= 1261px) {
+		font-size: 95%;
+	}
+}
+
+.tag_cloud_list {
+	font-size: 90%;
+
+	@media screen and (width >= 600px) {
+		font-size: 95%;
+	}
+}
+
+/* --tag_count is set on each link: the more articles, the bigger the word. */
+.tag_cloud_link {
+	display: inline-table;
+	max-width: calc(var(--size_thumb) + 1.25rem);
+	margin-inline: 1px;
+	padding: var(--space_sm);
+	font-size: calc(var(--tag_count) * 5% + 0.75rem);
+	line-height: 0.8;
+	white-space: nowrap;
+	border: var(--border_hairline) solid transparent;
+	border-radius: var(--radius_sm);
+
+	&:hover {
+		color: var(--color_link);
+		border-color: var(--color_link);
+	}
+
+	&:visited:hover {
+		color: var(--color_link_visited_hover);
+	}
+
+	@media screen and (width >= 600px) {
+		max-width: calc(200px + 1.5rem);
+	}
+
+	@media screen and (width >= 961px) {
+		overflow-x: hidden;
+		text-align: justify;
+	}
+}
+
+/* Under 5 articles: in the page for crawlers, never shown. */
+.tag_cloud_link_rare {
+	display: none;
+}
+
+/* Under 8 articles: no room on phones. */
+.tag_cloud_link_uncommon {
+	@media screen and (width < 600px) {
+		display: none;
+	}
+}

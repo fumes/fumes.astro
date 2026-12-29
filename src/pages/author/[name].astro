@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import PersonPage from "@layouts/PersonPage.astro";
+import { get_articles } from "@utils/articles";
+import type { GetStaticPaths } from "astro";
+
+/** Writers and illustrators share /author/. */
+export const getStaticPaths = (async () => {
+	const people = await getCollection("people", ({ id }) => !id.startsWith("photographer/"));
+	return people.map((person) => {
+		const [folder, name] = person.id.split("/");
+		return { params: { name }, props: { person: person.data, writes: folder === "author" } };
+	});
+}) satisfies GetStaticPaths;
+
+interface Props {
+	person: CollectionEntry<"people">["data"];
+	writes: boolean;
+}
+
+const { person, writes } = Astro.props;
+const articles = (await get_articles()).filter(
+	({ data }) => (writes ? data.text_author : data.images_author) === person.name,
+);
+---
+
+<PersonPage
+	person={person}
+	icon={writes ? "speech" : "photographer"}
+	works={writes ? "writings" : "illustrations"}
+	articles={articles}
+/>

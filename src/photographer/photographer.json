@@ -1,4 +1,0 @@
-{
-  "layout": "layouts/photographer.njk",
-  "permalink": "photographer/{{ page.fileSlug }}/"
-}

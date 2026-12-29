@@ -1,0 +1,78 @@
+---
+import Icon from "@components/Icon.astro";
+import LogoBlock from "@components/LogoBlock.astro";
+import { site } from "@data/site";
+import { get_articles } from "@utils/articles";
+
+interface Props {
+	/** Articles have their own copyright notice. */
+	copyright?: boolean;
+}
+
+const { copyright = true } = Astro.props;
+const { length } = await get_articles();
+
+const links = [
+	{
+		icon: "github",
+		href: `https://github.com/${site.github}`,
+		text: site.github,
+		label: `${site.github} is our Github name`,
+	},
+	{
+		icon: "facebook",
+		href: `https://web.facebook.com/${site.facebook}`,
+		text: site.facebook,
+		label: `${site.facebook} is our Facebook page name`,
+	},
+	{
+		icon: "twitter",
+		href: `https://twitter.com/${site.twitter}`,
+		text: site.twitter,
+		label: `${site.twitter} is our Twitter handle`,
+	},
+	{
+		icon: "email",
+		href: `mailto:${site.email}`,
+		text: site.email,
+		label: "this is our email, write some feedback!",
+	},
+];
+---
+
+<footer class="footer">
+	<LogoBlock place="footer" />
+
+	<div class="wrapper">
+		<div class="footer_text">
+			<p>
+				Established by two photographers in 2010, Fumes is an Online Art Magazine covering mostly South
+				East Asia and Asia Pacific. There are currently {length} Fumes articles.
+			</p>
+			{
+				copyright && (
+					<p>
+						Copyright © 2010 - {site.copyright_year} <a href="https://junglestar.org">Junglestar</a>
+					</p>
+				)
+			}
+		</div>
+
+		<div class="footer_links">
+			<div class="footer_qr" title="Fumes website QR code, pass it on!">
+				<Icon name="qr" />
+				<span class="hide_on_phones">&nbsp;</span>
+			</div>
+			{
+				links.map(({ icon, href, text, label }) => (
+					<div>
+						<a href={href} aria-label={label} title={label}>
+							<Icon name={icon} />
+							<span class="hide_on_phones">{text}</span>
+						</a>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</footer>

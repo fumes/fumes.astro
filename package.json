@@ -1,33 +1,44 @@
 {
-  "name": "fumes11ty",
-  "version": "6.1.1",
-  "description": "Fumes at 11ty",
+  "name": "fumes.astro",
+  "type": "module",
+  "version": "7.0.0",
+  "private": true,
+  "description": "Fumes, online photography magazine, on Astro",
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "build": "npm run sass && eleventy",
-    "debug": "DEBUG=* eleventy",
-    "sass": "sass --style=compressed src/scss/main.scss src/_includes/css/main.css",
-    "watch:eleventy": "eleventy --serve",
-    "watch:sass": "npm run sass -- --watch",
-    "start": "npm-run-all sass --parallel watch:*"
+    "format": "biome format --write ./src ./scripts",
+    "lint": "biome lint ./src ./scripts",
+    "dev": "astro dev --open",
+    "check": "astro check --watch & astro dev",
+    "build": "astro build --force",
+    "buildv": "astro build --verbose",
+    "builddev": "astro build --devOutput",
+    "buildwithtest": "astro check && tsc --noEmit && astro build",
+    "preview": "astro preview",
+    "avif": "node scripts/make_avif.mjs",
+    "astro": "astro",
+    "upg": "npx @astrojs/upgrade"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/fumes/fumes.11ty.git"
+    "url": "https://github.com/fumes/fumes.astro.git"
   },
   "author": "rokma",
-  "keywords": [],
   "license": "ISC",
-  "devDependencies": {
-    "@11ty/eleventy": "^2.0.1",
-    "async": ">2.6.4",
-    "browser-sync": "^2.27.9",
-    "eleventy-plugin-date": "^1.0.0",
-    "eleventy-plugin-reading-time": "0.0.1",
-    "npm-run-all": "^1.7.0",
-    "nunjucks-capture": "^1.0.4",
-    "portscanner": ">2.1.2"
-  },
   "dependencies": {
-    "sass": "^1.29.0"
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/mdx": "^8.2.1",
+    "astro": "^7.5.3",
+    "slugify": "^1.6.9"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.12",
+    "@napi-rs/image": "^1.17.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
   }
 }

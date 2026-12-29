@@ -1,0 +1,53 @@
+/* The body of an article, as it comes from MDX. */
+.prose {
+	--prose_start: 5%;
+	--prose_end: 5%;
+	--prose_quote_start: 10%;
+
+	margin-block: var(--space_xl) var(--space_lg);
+
+	@media screen and (width >= 600px) {
+		--prose_start: 20%;
+		--prose_end: 10%;
+		--prose_quote_start: 20%;
+	}
+
+	:is(h2, h3, h4, h5, h6, p) {
+		margin-inline: var(--prose_start) var(--prose_end);
+	}
+
+	h2 {
+		margin-block-start: var(--space_2xl);
+	}
+
+	p::first-line {
+		font-size: 115%;
+	}
+
+	blockquote {
+		margin-inline: var(--prose_quote_start) var(--prose_end);
+
+		p {
+			margin-inline-start: 5%;
+		}
+	}
+
+	ul {
+		margin-inline-start: 1rem;
+		list-style-type: none;
+	}
+
+	hr {
+		width: 7%;
+		height: 2px;
+		margin: 2rem auto;
+		background-color: var(--color_bg);
+		background-image: linear-gradient(
+			to right,
+			transparent,
+			oklch(from var(--white) l c h / 0.25),
+			transparent
+		);
+		border: 0;
+	}
+}

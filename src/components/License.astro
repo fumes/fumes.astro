@@ -1,0 +1,57 @@
+---
+import Icon from "@components/Icon.astro";
+import { site } from "@data/site";
+import type { Article } from "@utils/articles";
+import { title_case } from "@utils/text";
+
+interface Props {
+	article: Article;
+}
+
+const { photographer, images_author, text_author, license, date } = Astro.props.article.data;
+
+const years = `${date.getUTCFullYear()} - ${site.copyright_year}`;
+const owner = photographer ?? images_author;
+const works = photographer ? "images" : "illustrations";
+/** A review, without images of its own. */
+const is_review = !owner && !license;
+
+const notice = is_review
+	? `This Fumes article is released under ${site.license} license.`
+	: `All ${works} copyright © ${years}\u00a0${title_case(owner ?? "")}.`;
+const text_notice =
+	license && photographer && text_author
+		? `Text copyright © ${years}\u00a0${title_case(text_author)}.`
+		: undefined;
+const rights = license ? `Released under ${license} license.` : "All rights reserved.";
+const closing = is_review
+	? "Reviewed intellectual property might have a different copyright policy."
+	: rights;
+---
+
+{
+	(owner || is_review) && (
+		<>
+			<div class="icon_box">
+				<Icon name="copyright" />
+			</div>
+			<p class="license_text">
+				{notice}
+				{text_notice && (
+					<>
+						<br />
+						{text_notice}
+					</>
+				)}
+				<br />
+				<a
+					class="pill"
+					href="https://creativecommons.org/licenses/"
+					title="More infos about copyright and licenses"
+				>Infos on copyright<span class="hide_on_phones">, licenses, Creative Commons</span></a>
+				<br />
+				{closing}
+			</p>
+		</>
+	)
+}

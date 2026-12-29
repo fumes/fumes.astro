@@ -1,0 +1,36 @@
+---
+import Picture from "@components/Picture.astro";
+import { site } from "@data/site";
+import { PHOTO_WIDTHS, photo_stem } from "@utils/images";
+
+/**
+ * A photo in an article. No import needed in MDX:
+ *
+ *   <Photo />                             the file set as `image` in the frontmatter
+ *   <Photo name="-04" caption="test" />   the same path with -04 at the end
+ *   <Photo src="/assets/p/…/x.jpg" />     any other photo
+ */
+interface Props {
+	name?: string;
+	src?: string;
+	caption?: string;
+}
+
+const { name, src, caption } = Astro.props;
+const { article } = Astro.locals;
+
+const image = src ?? article?.data.image;
+if (!article || !image) {
+	throw new Error(`<Photo name="${name}" /> needs an "image" in the frontmatter of ${article?.id}`);
+}
+
+const stem = photo_stem(image, name);
+const [smallest, ...others] = PHOTO_WIDTHS.map((width) => `${stem}-${width}.jpg`);
+const { title, photographer } = article.data;
+const credit = photographer ? ` - photo by ${photographer.toUpperCase()}` : "";
+---
+
+<figure class="figure">
+	<Picture sources={[smallest, ...others]} sizes="100vw" alt={`${site.title} - ${title}${credit}`} />
+	{caption && <figcaption><strong>{caption}</strong></figcaption>}
+</figure>

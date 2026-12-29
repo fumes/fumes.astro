@@ -1,0 +1,39 @@
+---
+import ArticleCard from "@components/ArticleCard.astro";
+import Icon from "@components/Icon.astro";
+import TagCloud from "@components/TagCloud.astro";
+import Base from "@layouts/Base.astro";
+import type { Article } from "@utils/articles";
+import { get_tags } from "@utils/articles";
+import { capitalize } from "@utils/text";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async () => {
+	const tags = await get_tags();
+	return tags.map(([tag, articles]) => ({ params: { tag }, props: { tag, articles } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	tag: string;
+	articles: Article[];
+}
+
+const { tag, articles } = Astro.props;
+const name = capitalize(tag);
+---
+
+<Base title={`${name} - Fumes`}>
+	<div class="content">
+		<div class="wrapper">
+			<div class="page_head">
+				<span class="page_icon"><Icon name="tag" /></span>
+				<h1 class="page_title">{name}</h1>
+			</div>
+
+			<div class="cards">
+				{articles.map((article) => <ArticleCard article={article} />)}
+				<TagCloud />
+			</div>
+		</div>
+	</div>
+</Base>

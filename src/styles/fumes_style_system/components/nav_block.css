@@ -1,0 +1,21 @@
+/* Any band of links: latest articles, thumbs, tags. */
+.nav_block {
+	padding-block: var(--space_lg);
+	line-height: var(--leading_loose);
+	background-color: var(--color_bg);
+	user-select: none;
+}
+
+.nav_icon {
+	position: relative;
+	width: 100%;
+	height: var(--size_icon);
+	margin-block: var(--space_2xl) var(--space_xl);
+
+	.icon {
+		position: absolute;
+		inset-inline-start: calc(50% - var(--size_icon) / 2);
+		width: var(--size_icon);
+		height: var(--size_icon);
+	}
+}

@@ -1,0 +1,41 @@
+/* Sits above the footer, which is revealed from below while scrolling. */
+.body_wrapper {
+	position: relative;
+	z-index: 1;
+	background-color: var(--color_bg);
+}
+
+.main {
+	position: relative;
+	z-index: 1;
+}
+
+.content {
+	padding-block: var(--space_lg);
+	color: var(--color_text);
+	background-color: var(--color_surface);
+}
+
+.wrapper {
+	--wrapper_gutter: 1rem;
+	--wrapper_max: calc(var(--size_content) - 2rem);
+
+	max-width: var(--wrapper_max);
+	margin-inline: auto;
+	padding-inline: var(--wrapper_gutter);
+
+	&::after {
+		content: "";
+		display: table;
+	}
+
+	@media screen and (width >= 961px) {
+		--wrapper_gutter: 2rem;
+		--wrapper_max: calc(var(--size_content) - 4rem);
+	}
+
+	@media screen and (width >= 1261px) {
+		--wrapper_gutter: 6.6rem;
+		--wrapper_max: calc(var(--size_content) + 8rem);
+	}
+}

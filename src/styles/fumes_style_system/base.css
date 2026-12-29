@@ -1,0 +1,150 @@
+html {
+	font-family: var(--font_base);
+	font-size: 112.5%;
+	background-color: var(--color_canvas);
+	scroll-behavior: smooth;
+}
+
+body {
+	font-size: var(--text_md);
+	font-weight: var(--weight_light);
+	line-height: var(--leading_base);
+	color: var(--color_text);
+}
+
+::selection {
+	color: var(--red);
+}
+
+a::selection {
+	color: var(--orange);
+}
+
+/* Vertical rhythm */
+blockquote,
+dl,
+figure,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ol,
+p,
+pre,
+ul {
+	margin-block-end: var(--space_md);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: var(--weight_light);
+	line-height: var(--leading_tight);
+}
+
+h1 {
+	font-size: var(--text_5xl);
+	text-transform: uppercase;
+}
+
+h2 {
+	font-size: var(--text_4xl);
+	text-transform: uppercase;
+}
+
+h3 {
+	font-size: var(--text_3xl);
+}
+
+h4 {
+	font-size: var(--text_xl);
+}
+
+h5 {
+	font-size: var(--text_lg);
+}
+
+h6 {
+	font-size: var(--text_md);
+}
+
+img {
+	margin-block: var(--space_md);
+	vertical-align: middle;
+	image-rendering: -webkit-optimize-contrast;
+}
+
+figcaption {
+	font-size: var(--text_sm);
+}
+
+ol,
+ul {
+	margin-inline-start: var(--space_lg);
+}
+
+li > :is(ul, ol) {
+	margin-block-end: 0;
+}
+
+blockquote {
+	padding-inline-start: calc(2rem / 3);
+	border-inline-start: var(--border_quote) solid var(--color_rule);
+	font-size: var(--text_2xl);
+	font-style: italic;
+	letter-spacing: var(--tracking_tight);
+
+	> :last-child {
+		margin-block-end: 0;
+	}
+}
+
+strong {
+	font-weight: var(--weight_medium);
+	color: var(--color_strong);
+}
+
+code,
+pre {
+	font-family: var(--font_mono);
+	font-size: 1.1rem;
+	background-color: var(--black);
+	border: var(--border_hairline) solid var(--grey_60);
+	border-radius: var(--radius_sm);
+}
+
+code {
+	padding: 1px 5px;
+}
+
+pre {
+	padding: 8px 12px;
+	overflow-x: auto;
+
+	> code {
+		padding-inline: 0;
+		border: 0;
+	}
+}
+
+a {
+	color: var(--color_link);
+	text-decoration: none;
+
+	&:visited {
+		color: var(--color_link_visited);
+	}
+
+	&:hover {
+		color: var(--color_link_hover);
+	}
+
+	&:visited:hover {
+		color: var(--color_link_visited_hover);
+	}
+}

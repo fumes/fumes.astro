@@ -1,0 +1,14 @@
+---
+import Picture from "@components/Picture.astro";
+
+interface Props {
+	file: string;
+	alt: string;
+	size?: "big" | "small";
+}
+
+const { file, alt, size = "big" } = Astro.props;
+const folder = size === "big" ? "t" : "tt";
+---
+
+<div class="thumb"><Picture sources={[`/assets/i/${folder}/${file}`]} alt={alt} /></div>

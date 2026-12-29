@@ -1,0 +1,50 @@
+---
+import Picture from "@components/Picture.astro";
+
+interface Props {
+	/** Files in /assets/fap, three go above the text and the rest below. */
+	files: string[];
+	title: string;
+}
+
+const { files, title } = Astro.props;
+const top = files.slice(0, 3);
+const bottom = files.slice(3);
+const alt = `${title}, fine art print`;
+---
+
+<div class="prints">
+	<div class="prints_paper">
+		<div class="prints_photos prints_top">
+			{
+				top.map((file) => (
+					<div class="prints_photo">
+						<Picture sources={[`/assets/fap/${file}`]} alt={alt} />
+					</div>
+				))
+			}
+		</div>
+
+		<div class="wrapper" id="fineartprints">
+			<div class="prints_text">
+				<div class="prints_title">Fine Art Prints</div>
+				<p>Getting a print delivered?</p>
+				<p>Just a few clicks away from here?</p>
+				<div class="prints_action">
+					<a class="button" href="mailto:fineartprints@rokma.com">Enquiries</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="prints_photos prints_bottom">
+			{
+				bottom.map((file) => (
+					<div class="prints_photo">
+						<Picture sources={[`/assets/fap/${file}`]} alt={alt} />
+					</div>
+				))
+			}
+		</div>
+	</div>
+</div>
+<div class="prints_after"></div>

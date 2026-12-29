@@ -1,0 +1,109 @@
+/*
+ * Design tokens. Names use underscores only: --group_name_variant.
+ * 1rem is 18px at the default browser font size, see base.css.
+ */
+:root {
+	/* Palette */
+	--white: oklch(1 0 0);
+	--black: oklch(0 0 0);
+	--ink: oklch(0.2002 0 0);
+	--paper: oklch(0.9711 0.0034 67.78);
+	--red: oklch(0.628 0.2577 29.23);
+	--ember: oklch(0.6463 0.2409 32.62);
+	--orange: oklch(0.7927 0.171 70.67);
+	--mauve: oklch(0.6083 0.0133 325.74);
+
+	--grey_85: oklch(0.8853 0 0);
+	--grey_80: oklch(0.8452 0 0);
+	--grey_75: oklch(0.8047 0 0);
+	--grey_60: oklch(0.683 0 0);
+	--grey_50: oklch(0.5999 0 0);
+	--grey_40: oklch(0.5103 0 0);
+	--grey_30: oklch(0.4202 0 0);
+	--grey_20: oklch(0.3211 0 0);
+
+	/* Roles. themes.css gives some of these another value. */
+	--color_brand: var(--red);
+	--color_canvas: var(--red);
+	--color_bg: var(--ink);
+	--color_surface: var(--color_bg);
+	--color_text: var(--grey_80);
+	--color_text_meta: var(--color_text);
+	--color_text_faint: var(--grey_60);
+	--color_strong: var(--white);
+	--color_icon: var(--grey_40);
+	--color_rule: var(--grey_50);
+	--color_divider: var(--grey_30);
+
+	--color_link: var(--white);
+	--color_link_hover: var(--grey_80);
+	--color_link_visited: var(--grey_50);
+	--color_link_visited_hover: var(--grey_80);
+	--color_link_external: var(--color_link);
+	--color_link_external_hover: var(--color_link_hover);
+	--color_link_external_visited: var(--color_link_visited);
+	--color_link_external_visited_hover: var(--color_link_visited_hover);
+
+	--color_pill: var(--grey_80);
+	--color_pill_hover: var(--color_pill);
+	--opacity_pill_hover: 0.85;
+
+	/* Type */
+	--font_base: Helvetica, Arial, sans-serif;
+	--font_logo: Helvetica;
+	--font_mono: monospace, monospace;
+
+	--weight_thin: 100;
+	--weight_light: 300;
+	--weight_medium: 500;
+	--weight_bold: 600;
+
+	--text_xs: calc(7rem / 9);
+	--text_sm: 0.875rem;
+	--text_md: 1rem;
+	--text_lg: 1.05rem;
+	--text_xl: 1.15rem;
+	--text_2xl: 1.2rem;
+	--text_3xl: 1.25rem;
+	--text_4xl: 1.35rem;
+	--text_5xl: 1.4rem;
+	--text_6xl: 1.5rem;
+	--text_7xl: 2rem;
+	--text_8xl: 3rem;
+	--text_9xl: 4rem;
+
+	--leading_none: 1;
+	--leading_tight: 1.15;
+	--leading_base: 1.5;
+	--leading_loose: 1.8;
+	--leading_pill: 2;
+	--tracking_tight: -1px;
+
+	/* Space */
+	--space_2xs: calc(1rem / 6);
+	--space_xs: calc(1rem / 3);
+	--space_sm: 0.5rem;
+	--space_md: 1rem;
+	--space_lg: 2rem;
+	--space_xl: 3rem;
+	--space_2xl: 4rem;
+
+	/* Sizes */
+	--size_content: 1400px;
+	--size_icon: 4rem;
+	--size_icon_slim: calc(4rem / 1.65);
+	--size_icon_small: calc(4rem / 1.5);
+	--size_thumb: 145px;
+	--size_license: 600px;
+
+	/* Shape */
+	--border_hairline: 1px;
+	--border_quote: 3px;
+	--border_button: 3px;
+	--radius_sm: 3px;
+	--radius_md: 5px;
+
+	/* Motion */
+	--motion_zoom: 0.25s ease-in-out;
+	--zoom_thumb: 1.15;
+}

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import PersonPage from "@layouts/PersonPage.astro";
+import { get_articles } from "@utils/articles";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async () => {
+	const people = await getCollection("people", ({ id }) => id.startsWith("photographer/"));
+	return people.map((person) => ({
+		params: { name: person.id.split("/")[1] },
+		props: { person: person.data },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	person: CollectionEntry<"people">["data"];
+}
+
+const { person } = Astro.props;
+const articles = (await get_articles()).filter(({ data }) => data.photographer === person.name);
+---
+
+<PersonPage person={person} icon="photographer" works="photos" articles={articles} />

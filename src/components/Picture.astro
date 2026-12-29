@@ -1,0 +1,33 @@
+---
+import { get_image } from "@utils/images";
+
+/** A jpg from /public with its AVIF twin. Several `sources` make a responsive image. */
+interface Props {
+	/** Smallest first. */
+	sources: [string, ...string[]];
+	alt: string;
+	sizes?: string;
+}
+
+const { sources, alt, sizes } = Astro.props;
+
+const images = await Promise.all(sources.map(get_image));
+const [first] = images;
+const srcset = (key: "src" | "avif"): string =>
+	images.length === 1
+		? encodeURI(first[key])
+		: images.map((image) => `${encodeURI(image[key])} ${image.width}w`).join(", ");
+---
+
+<picture>
+	<source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+	<img
+		src={encodeURI(first.src)}
+		srcset={images.length > 1 ? srcset("src") : undefined}
+		sizes={sizes}
+		width={first.width}
+		height={first.height}
+		alt={alt}
+		loading="lazy"
+	/>
+</picture>

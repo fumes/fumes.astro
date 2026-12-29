@@ -1,0 +1,40 @@
+/*
+ * fumes_style_system
+ *
+ * One import for the whole look of Fumes. Layers go from weak to strong: a rule in a
+ * later layer always beats one in an earlier layer, whatever the selectors are.
+ *
+ * Breakpoints (custom properties do not work inside media queries, so these are literal):
+ *   phone   < 600px
+ *   tablet  >= 600px
+ *   desktop >= 961px
+ *   wide    >= 1261px
+ */
+@layer reset, tokens, base, layout, components, themes, utilities;
+
+@import "./reset.css" layer(reset);
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+@import "./layout.css" layer(layout);
+
+@import "./components/logo.css" layer(components);
+@import "./components/icon.css" layer(components);
+@import "./components/nav_block.css" layer(components);
+@import "./components/picture.css" layer(components);
+@import "./components/card.css" layer(components);
+@import "./components/page_title.css" layer(components);
+@import "./components/person.css" layer(components);
+@import "./components/pill.css" layer(components);
+@import "./components/article_meta.css" layer(components);
+@import "./components/prose.css" layer(components);
+@import "./components/video.css" layer(components);
+@import "./components/license.css" layer(components);
+@import "./components/thumb_nav.css" layer(components);
+@import "./components/tag_cloud.css" layer(components);
+@import "./components/prints.css" layer(components);
+@import "./components/button.css" layer(components);
+@import "./components/external_link.css" layer(components);
+@import "./components/footer.css" layer(components);
+
+@import "./themes.css" layer(themes);
+@import "./utilities.css" layer(utilities);

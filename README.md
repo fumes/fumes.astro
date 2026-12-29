@@ -5,7 +5,7 @@
 _Fumes is an online photography magazine broadcasting human interest stories mainly from South East Asia._
 _Fumes project was started by two photographers. A metaphor to play with, delivering ideas via images._
 
-♡ Fumes website is now refactored using 11ty.
+♡ Fumes website is now built with [Astro](https://astro.build/). See [dev.md](dev.md) to work on it.
 
 
 ## Purpose of open sourcing this project
@@ -15,6 +15,11 @@ Having the source files of the Fumes project website, the core of the project, o
 ## Reasons for moving from Jekyll to 11ty
 
 This project has been happily using [Jekyll](http://jekyllrb.com/) for many years. Till it became way to slow, even using --incremental, to the point that was painful. The discovery of [11ty](https://www.11ty.dev/) was a pleasant surprise for its elasticity, speed and javascript base which allows many customisations.
+
+
+## And from 11ty to Astro
+
+Version 7 moves the site to Astro: MDX articles, the plain-CSS _fumes-style-system_, and AVIF photos with the JPG as fallback. The look and the URLs stay the same.
 
 
 ## Warning

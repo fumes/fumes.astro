@@ -22,61 +22,68 @@
 
 - [x] responsive videos without plugins thanks to [Eduardo Boucas] adapted (https://eduardoboucas.com/blog/2016/12/21/responsive-video-embeds-jekyll.html)
 
-- [x] Reading time estimates. Using this plugin [eleventy-plugin-reading-time](https://github.com/johanbrook/eleventy-plugin-reading-time) by Johan Brook.
+- [x] Reading time estimates. Same count as [eleventy-plugin-reading-time](https://github.com/johanbrook/eleventy-plugin-reading-time) by Johan Brook.
 
 
 ## Fumes development technologies
 
-Stuff for development. Its happens in [master branch](https://github.com/fumes/fumes11ty/):
+- [Astro](https://astro.build/), static output, articles in MDX
 
-- npm
+- fumes-style-system: plain modern CSS in `src/styles/fumes_style_system`
 
-- 11ty
+- pnpm, Biome, TypeScript
 
-- plus various code clips & techniques taken here and there...
+- Netlify
 
-- Netlify CND and SSL/https.
-
-## Setup:
+## Setup
 
 ```sh
-npm install
+pnpm install
 ```
 
-after that, you might need to run also:
+## Dev time
 
-```sh
-npm audit fix
+| command | what it does |
+| --- | --- |
+| `pnpm dev` | local site |
+| `pnpm build` | builds the site into `dist` |
+| `pnpm buildwithtest` | checks the types, then builds |
+| `pnpm format` | formats the code |
+| `pnpm lint` | lints the code |
+| `pnpm avif` | makes the missing AVIF images |
+
+### Add an article
+
+1. Make the photos in all the widths with [Grinder](https://github.com/toybreaker/grinder), and put them in `public/assets`.
+2. Run `pnpm avif`. It writes an `.avif` next to each `.jpg`.
+3. Add an `.mdx` file in `src/content/articles`.
+
+In an article:
+
+```mdx
+<Photo name="-02" caption="optional" />
+<Video url="https://www.youtube.com/embed/..." width="740" height="416" />
 ```
 
-## Dev time:
+`name` is added to the `image` prefix of the front matter. Use `src` for any other photo. The build stops if a photo is missing.
 
-### A. Run 11ty
+### Style system
 
-```sh
-npx @11ty/eleventy --serve
-```
-or Change the web server’s port. Here how to use ```localhost:8081``` :
+Layers, from weak to strong: `reset, tokens, base, layout, components, themes, utilities`.
 
-```sh
-npx @11ty/eleventy --serve --port=8081
-```
+- Colors, spaces and type sizes are in `tokens.css`. Change them there.
+- One file per component, in `components/`.
+- Names, for classes and variables, use only underscores: `--color_link`, `.card_title`.
 
+### Icons
 
-### B. Produce images
-
-Use [Grinder](https://github.com/toybreaker/grinder) gulp functions to quickly make all the images need for Fumes's responsive layout.
-
+The originals are in `artwork/icons`. The site uses the sprite in `src/components/IconSprite.astro`.
 
 ## To do
-
-- [ ] install this: https://github.com/nhoizey/eleventy-plugin-images-responsiver
 
 - [ ] licenses management: use licenses.yml
 
 - [ ] post count in footer
-
-- [ ] compress html
 
 - [ ] handy prev / next articles navigation.
 

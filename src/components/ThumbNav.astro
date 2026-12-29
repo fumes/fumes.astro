@@ -1,0 +1,35 @@
+---
+import Icon from "@components/Icon.astro";
+import Thumb from "@components/Thumb.astro";
+import type { Article } from "@utils/articles";
+import { truncate } from "@utils/text";
+
+interface Props {
+	articles: Article[];
+	/** On the home page the text is a little bigger. */
+	place: "home" | "all";
+}
+
+const { articles, place } = Astro.props;
+---
+
+<nav class={`nav_block thumb_nav thumb_nav_${place}`} aria-label="All articles">
+	<div class="wrapper">
+		<div class="nav_icon" title="posts"><Icon name="posts" /></div>
+		<div class="thumb_nav_list">
+			{
+				articles.map((article) => (
+					<a class="thumb_nav_link" href={article.url}>
+						<Thumb file={article.data.thumb} alt={article.data.title} size="small" />
+						<div class="thumb_nav_text">
+							<h3 class="thumb_nav_title">{truncate(article.data.title, 40)}</h3>
+							<div class="reading_time">
+								<em>Read in {article.reading_time}</em>
+							</div>
+						</div>
+					</a>
+				))
+			}
+		</div>
+	</div>
+</nav>

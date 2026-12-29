@@ -1,0 +1,25 @@
+---
+import ArticleCard from "@components/ArticleCard.astro";
+import TagCloud from "@components/TagCloud.astro";
+import ThumbNav from "@components/ThumbNav.astro";
+import { site } from "@data/site";
+import Base from "@layouts/Base.astro";
+import { get_articles } from "@utils/articles";
+
+const articles = await get_articles();
+const LATEST = 15;
+---
+
+<Base title={`${site.title} - ${site.subtitle}`}>
+	<nav class="content nav_block" aria-label="Latest articles">
+		<div class="wrapper">
+			<div class="cards">
+				{articles.slice(0, LATEST).map((article) => <ArticleCard article={article} />)}
+			</div>
+		</div>
+	</nav>
+
+	{/* As on the 11ty site, article number 16 is in neither list. */}
+	<ThumbNav articles={articles.slice(LATEST + 1)} place="home" />
+	<TagCloud />
+</Base>

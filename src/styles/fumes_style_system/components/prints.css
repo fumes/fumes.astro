@@ -1,0 +1,208 @@
+/* Fine art prints, a pile of photos on paper around a call to action. */
+.prints {
+	--print_shadow: var(--mauve);
+
+	position: relative;
+
+	@media screen and (width >= 961px) {
+		padding-block-start: 3rem;
+	}
+}
+
+.prints_paper {
+	display: flex;
+	flex-flow: column nowrap;
+	justify-content: center;
+	margin-block-start: 7rem;
+	background-color: var(--paper);
+
+	.wrapper {
+		text-align: center;
+	}
+
+	@media screen and (width >= 1261px) {
+		flex-direction: row;
+		align-items: center;
+
+		.wrapper {
+			padding-inline: 1rem;
+		}
+	}
+}
+
+.prints_after {
+	padding-block-end: 8rem;
+	background-color: var(--color_bg);
+
+	@media screen and (width >= 600px) {
+		padding-block-end: 14rem;
+	}
+}
+
+.prints_text {
+	margin-block-start: var(--space_xl);
+}
+
+.prints_title {
+	font-size: 200%;
+	font-weight: var(--weight_medium);
+	line-height: 2;
+}
+
+.prints_action {
+	margin-block-start: var(--space_lg);
+
+	a {
+		display: block;
+		max-width: 250px;
+		min-height: 42px;
+		margin-inline: auto;
+		padding: var(--space_md);
+	}
+}
+
+.prints_photos {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+
+	@media screen and (width >= 1261px) {
+		flex-direction: column;
+	}
+}
+
+.prints_top {
+	inset-block-start: -2rem;
+
+	@media screen and (width >= 1261px) {
+		inset-block-start: 0;
+		inset-inline-start: -5rem;
+	}
+}
+
+.prints_bottom {
+	inset-block-end: 0;
+
+	@media screen and (width >= 600px) {
+		inset-block-end: -3rem;
+	}
+
+	@media screen and (width >= 1261px) {
+		inset-block-start: 0;
+		inset-inline-end: -5rem;
+	}
+}
+
+.prints_photo img {
+	position: relative;
+	display: block;
+	max-width: 27vw;
+	transform: rotate(45deg);
+	box-shadow: -11px 10px 21px 2px var(--print_shadow);
+}
+
+.prints_photo:nth-child(1) img {
+	inset-inline-start: 1rem;
+	max-width: 42vw;
+	transform: rotate(-32deg);
+
+	.prints_top & {
+		inset-block-start: -2rem;
+	}
+
+	.prints_bottom & {
+		inset-block-end: -20vw;
+	}
+
+	@media screen and (width >= 600px) {
+		max-width: 37vw;
+		transform: rotate(-28deg);
+	}
+
+	@media screen and (width >= 961px) {
+		inset-inline-start: auto;
+		max-width: 52vw;
+
+		.prints_bottom & {
+			inset-block-end: -3rem;
+		}
+	}
+}
+
+.prints_photo:nth-child(2) img {
+	--print_frame: 8px;
+
+	z-index: 1;
+	max-width: 50vw;
+	outline: var(--print_frame) solid var(--white);
+	transform: rotate(-15deg);
+	box-shadow: -21px 20px 21px 2px var(--print_shadow);
+
+	.prints_top & {
+		inset-block-start: -2rem;
+	}
+
+	.prints_bottom & {
+		inset-block-end: -6rem;
+	}
+
+	@media screen and (width >= 600px) {
+		--print_frame: 20px;
+
+		max-width: 45vw;
+		box-shadow: -30px 30px 21px 0 var(--print_shadow);
+
+		.prints_bottom & {
+			inset-block-end: -9rem;
+		}
+	}
+
+	@media screen and (width >= 961px) {
+		--print_frame: 60px;
+
+		max-width: 40vw;
+		box-shadow: -70px 70px 21px 0 var(--print_shadow);
+
+		.prints_bottom & {
+			inset-block-end: -6rem;
+		}
+	}
+
+	@media screen and (width >= 1261px) {
+		--print_frame: 80px;
+
+		transform: rotate(-10deg);
+		box-shadow: -90px 90px 21px 0 var(--print_shadow);
+	}
+}
+
+.prints_photo:nth-child(3) img {
+	inset-inline-end: 2rem;
+	max-width: 40vw;
+	transform: rotate(35deg);
+
+	.prints_bottom & {
+		inset-block-end: -7rem;
+	}
+
+	@media screen and (width >= 600px) {
+		inset-inline-end: 1rem;
+		max-width: 35vw;
+
+		.prints_bottom & {
+			inset-block-end: -9rem;
+		}
+	}
+
+	@media screen and (width >= 961px) {
+		inset-inline-end: auto;
+		max-width: 40vw;
+		transform: rotate(15deg);
+
+		.prints_bottom & {
+			inset-block-end: -7rem;
+		}
+	}
+}

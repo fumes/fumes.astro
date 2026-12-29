@@ -1,0 +1,20 @@
+---
+/** An embedded video, in the proportions of width and height. No import needed in MDX. */
+interface Props {
+	url: string;
+	width: number;
+	height: number;
+}
+
+const { url, width, height } = Astro.props;
+const { article } = Astro.locals;
+---
+
+<div class="video" style={`--video_ratio: ${width} / ${height}`}>
+	<iframe
+		src={url}
+		width={width}
+		height={height}
+		title={article ? `Video: ${article.data.title}` : "Video"}
+		allowfullscreen></iframe>
+</div>

@@ -1,0 +1,21 @@
+/* Outlined link, for tags, people and licenses. */
+.pill {
+	display: inline-block;
+	margin: 4px 3px;
+	padding: 1px 10px;
+	line-height: var(--leading_pill);
+	border: var(--border_hairline) solid var(--color_pill);
+	border-radius: var(--radius_md);
+
+	&,
+	&:visited {
+		color: var(--color_pill);
+	}
+
+	&:hover,
+	&:visited:hover {
+		color: var(--color_pill_hover);
+		border-color: var(--color_pill_hover);
+		opacity: var(--opacity_pill_hover);
+	}
+}

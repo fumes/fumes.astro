@@ -1,0 +1,17 @@
+.button {
+	font-size: 140%;
+	font-weight: var(--weight_medium);
+	border: var(--border_button) solid var(--color_brand);
+	border-radius: var(--radius_md);
+
+	&,
+	&:visited {
+		color: var(--color_brand);
+	}
+
+	&:hover,
+	&:visited:hover {
+		color: var(--white);
+		background-color: var(--color_brand);
+	}
+}

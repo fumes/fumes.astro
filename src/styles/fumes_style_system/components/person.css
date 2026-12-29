@@ -1,0 +1,27 @@
+.person_links {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+
+	a {
+		display: inline-block;
+	}
+
+	.icon_box {
+		float: inline-start;
+	}
+}
+
+.person_handle {
+	display: none;
+
+	a:hover & {
+		display: inline;
+	}
+
+	@media screen and (width >= 1261px) {
+		display: inline;
+		padding-inline-end: var(--space_md);
+	}
+}

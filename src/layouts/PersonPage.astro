@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ArticleCard from "@components/ArticleCard.astro";
+import Icon from "@components/Icon.astro";
+import PersonLinks from "@components/PersonLinks.astro";
+import Base from "@layouts/Base.astro";
+import type { Article } from "@utils/articles";
+import { title_case } from "@utils/text";
+
+interface Props {
+	person: CollectionEntry<"people">["data"];
+	icon: string;
+	/** What they made for Fumes. */
+	works: string;
+	articles: Article[];
+}
+
+const { person, icon, works, articles } = Astro.props;
+const name = title_case(person.name);
+---
+
+<Base
+	title={`${name} - Fumes`}
+	card_title={`${name} ${works} on Fumes`}
+	description={person.description}
+	creator={person.twitter}
+>
+	<div class="content">
+		<div class="wrapper">
+			<div class="page_head">
+				<span class="page_icon" title={works}><Icon name={icon} /></span>
+				<h1 class="page_title">{name}</h1>
+				<PersonLinks person={person} />
+			</div>
+
+			<div class="cards">
+				{articles.map((article) => <ArticleCard article={article} />)}
+			</div>
+		</div>
+	</div>
+</Base>

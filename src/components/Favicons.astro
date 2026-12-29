@@ -1,0 +1,25 @@
+---
+const folder = "/assets/favicons";
+const touch_sizes = [57, 60, 72, 76, 114, 120, 144, 152, 180];
+---
+
+{
+	touch_sizes.map((size) => (
+		<link
+			rel="apple-touch-icon"
+			sizes={`${size}x${size}`}
+			href={`${folder}/apple-touch-icon-${size}x${size}.png?v=2017`}
+		/>
+	))
+}
+<link rel="icon" type="image/png" href={`${folder}/favicon-32x32.png?v=2017`} sizes="32x32" />
+<link rel="icon" type="image/png" href={`${folder}/android-chrome-192x192.png?v=2017`} sizes="192x192" />
+<link rel="icon" type="image/png" href={`${folder}/favicon-16x16.png?v=2017`} sizes="16x16" />
+<link rel="manifest" href={`${folder}/manifest.json?v=2017`} />
+<link rel="mask-icon" href={`${folder}/safari-pinned-tab.svg?v=2017`} color="#000000" />
+<link rel="shortcut icon" href={`${folder}/favicon.ico?v=2017`} />
+<meta name="apple-mobile-web-app-title" content="Fumes" />
+<meta name="application-name" content="Fumes" />
+<meta name="msapplication-TileColor" content="#000000" />
+<meta name="msapplication-TileImage" content={`${folder}/mstile-144x144.png?v=2017`} />
+<meta name="theme-color" content="#00cdff" />

@@ -1,0 +1,55 @@
+---
+import Favicons from "@components/Favicons.astro";
+import { site } from "@data/site";
+import { version } from "@package";
+import { truncate } from "@utils/text";
+
+export interface Props {
+	/** For the browser tab. */
+	title: string;
+	/** For social cards, when it says more than the tab. */
+	card_title?: string;
+	description?: string;
+	/** Path of the image for social cards. */
+	image?: string;
+	/** Twitter handle of who the page is about. */
+	creator?: string;
+}
+
+const {
+	title,
+	card_title = title,
+	description = site.description,
+	image,
+	creator = site.twitter,
+} = Astro.props;
+
+const url = new URL(Astro.url.pathname, site.url).href;
+const image_url = new URL(image ?? site.card_image, site.url).href;
+const short_description = truncate(description, 157);
+---
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{title}</title>
+	<meta name="version" content={version} />
+	<meta name="description" content={short_description} />
+	<link rel="canonical" href={url} />
+	<Favicons />
+
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={card_title} />
+	<meta property="og:image" content={image_url} />
+	<meta property="og:description" content={short_description} />
+	<meta property="og:url" content={url} />
+	<meta property="og:site_name" content={site.title} />
+
+	<meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+	<meta name="twitter:title" content={card_title} />
+	<meta name="twitter:description" content={short_description} />
+	<meta name="twitter:image" content={image_url} />
+	<meta name="twitter:site" content={`@${site.twitter}`} />
+	<meta name="twitter:creator" content={`@${creator}`} />
+</head>
